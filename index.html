@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samraj — The Legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #FFD600;
+    --orange: #FF6B2B;
+    --pink: #FF4D8D;
+    --teal: #00D4AA;
+    --purple: #7C3AED;
+    --dark: #1A1A2E;
+    --card-bg: #FFFFFF;
+  }
+
+  body {
+    background-color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E😄%3C/text%3E%3C/svg%3E") 16 16, auto;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: var(--dark);
+    overflow: hidden;
+  }
+
+  .confetti-bg {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-badge {
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Boogaloo', cursive;
+    font-size: 1rem;
+    padding: 6px 20px;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    animation: wiggle 1.5s ease-in-out infinite;
+    letter-spacing: 1px;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50%       { transform: rotate(3deg); }
+  }
+
+  .hero h1 {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(4rem, 14vw, 9rem);
+    line-height: 1;
+    color: var(--yellow);
+    text-shadow: 6px 6px 0 var(--orange), 12px 12px 0 rgba(255,107,43,0.3);
+    animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    letter-spacing: 2px;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  .hero-sub {
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    color: #ccc;
+    margin-top: 1rem;
+    animation: popIn 0.6s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+    max-width: 500px;
+  }
+
+  .hero-sub span {
+    color: var(--teal);
+    font-weight: 900;
+  }
+
+  .scroll-hint {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: #666;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(8px); }
+  }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--yellow);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+  }
+
+  /* ---- FACTS ---- */
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .fact-card {
+    background: #16213E;
+    border: 2px solid #2a2a5a;
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .fact-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    border-color: var(--yellow);
+  }
+
+  .fact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .fact-card h3 {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--yellow);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .fact-card p {
+    font-size: 0.95rem;
+    color: #aaa;
+    line-height: 1.5;
+  }
+
+  /* ---- LAUGH-O-METER ---- */
+  .meter-section {
+    background: #16213E;
+    border-radius: 28px;
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 2px solid #2a2a5a;
+  }
+
+  .meter-label {
+    font-size: 1rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .meter-number {
+    font-family: 'Boogaloo', cursive;
+    font-size: 5rem;
+    color: var(--yellow);
+    line-height: 1;
+    transition: all 0.3s;
+  }
+
+  .meter-bar-wrap {
+    background: #0d0d22;
+    border-radius: 999px;
+    height: 24px;
+    margin: 1.5rem 0;
+    overflow: hidden;
+    border: 1.5px solid #2a2a5a;
+  }
+
+  .meter-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), var(--yellow), var(--orange));
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .laugh-btn {
+    background: var(--yellow);
+    color: var(--dark);
+    border: none;
+    border-radius: 999px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.4rem;
+    padding: 14px 40px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    letter-spacing: 1px;
+    margin-top: 0.5rem;
+  }
+
+  .laugh-btn:hover  { transform: scale(1.06); background: var(--orange); color: #fff; }
+  .laugh-btn:active { transform: scale(0.96); }
+
+  .laugh-reaction {
+    font-size: 2rem;
+    margin-top: 1rem;
+    min-height: 2.5rem;
+    transition: all 0.3s;
+  }
+
+  /* ---- ROAST CORNER ---- */
+  .roast-box {
+    background: #16213E;
+    border: 2px solid var(--pink);
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .roast-text {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    color: #fff;
+    min-height: 4rem;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+    transition: opacity 0.3s;
+  }
+
+  .roast-text .highlight { color: var(--yellow); }
+
+  .roast-btn {
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.3rem;
+    padding: 12px 36px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    letter-spacing: 1px;
+  }
+  .roast-btn:hover  { transform: scale(1.05); background: #e03070; }
+  .roast-btn:active { transform: scale(0.96); }
+
+  /* ---- COMPLIMENT MACHINE ---- */
+  .compliment-box {
+    background: #16213E;
+    border: 2px solid var(--teal);
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .compliment-text {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    color: var(--teal);
+    min-height: 4rem;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+  }
+
+  .comp-btn {
+    background: var(--teal);
+    color: var(--dark);
+    border: none;
+    border-radius: 999px;
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.3rem;
+    padding: 12px 36px;
+    cursor: pointer;
+    transition: transform 0.15s;
+    letter-spacing: 1px;
+  }
+  .comp-btn:hover  { transform: scale(1.05); }
+  .comp-btn:active { transform: scale(0.96); }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: #444;
+    font-size: 0.9rem;
+    border-top: 1px solid #1e1e3a;
+  }
+
+  .footer span { color: var(--yellow); }
+
+  /* ---- FLOATING REACTION ---- */
+  .floater {
+    position: fixed;
+    font-size: 2rem;
+    pointer-events: none;
+    animation: floatAway 1.5s ease-out forwards;
+    z-index: 9999;
+  }
+
+  @keyframes floatAway {
+    0%   { transform: translateY(0) scale(1);   opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.8); opacity: 0; }
+  }
+
+  /* separator */
+  .divider {
+    border: none;
+    border-top: 1.5px solid #1e1e3a;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="confetti-bg" id="confetti"></div>
+  <div class="hero-badge">🌟 The One. The Only.</div>
+  <h1>SAMRAJ</h1>
+  <p class="hero-sub">
+    Officially the <span>funniest human alive</span> — certified by science, laughter, and this website.
+  </p>
+  <p class="scroll-hint">▼ scroll to find out more ▼</p>
+</section>
+
+<hr class="divider">
+
+<!-- FACTS -->
+<section class="section">
+  <h2 class="section-title">📋 Official Fun Facts about Samraj</h2>
+  <div class="facts-grid">
+    <div class="fact-card">
+      <span class="fact-icon">😂</span>
+      <h3>Laugh per minute</h3>
+      <p>Samraj's laugh is so contagious, WHO is currently studying it as a cure for sadness.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">⚡</span>
+      <h3>Energy level</h3>
+      <p>Samraj runs purely on joy, tea, and the sheer thrill of making people snort-laugh.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🎯</span>
+      <h3>Vibe accuracy</h3>
+      <p>Can walk into any room and instantly raise the vibe by 200%. Side effects include uncontrollable smiling.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🏆</span>
+      <h3>Legend status</h3>
+      <p>According to reliable sources (his friends), Samraj has never failed to make someone laugh. Not once.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🧠</span>
+      <h3>Brain composition</h3>
+      <p>Approximately 90% jokes, 9% snacks, and 1% pretending to be serious at meetings.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-icon">🎤</span>
+      <h3>Special ability</h3>
+      <p>Can turn literally any situation — including this one — into a comedy bit. It's a gift and a curse.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LAUGH-O-METER -->
+<section class="section">
+  <h2 class="section-title">😄 Samraj's Laugh-o-Meter</h2>
+  <div class="meter-section">
+    <p class="meter-label">Current laugh level</p>
+    <div class="meter-number" id="meterNum">0</div>
+    <div class="meter-bar-wrap">
+      <div class="meter-bar-fill" id="meterBar"></div>
+    </div>
+    <p style="color:#555; font-size:0.85rem; margin-bottom:1.5rem; letter-spacing:1px; text-transform:uppercase;">click to charge the meter</p>
+    <button class="laugh-btn" onclick="chargeMeter()">HA HA HA!</button>
+    <div class="laugh-reaction" id="laughReaction"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ROAST CORNER -->
+<section class="section">
+  <h2 class="section-title">🔥 Roast Corner</h2>
+  <div class="roast-box">
+    <div class="roast-text" id="roastText">Hit the button... if Samraj is brave enough 😏</div>
+    <button class="roast-btn" onclick="newRoast()">Roast Me!</button>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- COMPLIMENT MACHINE -->
+<section class="section">
+  <h2 class="section-title">💛 Compliment Machine</h2>
+  <div class="compliment-box">
+    <div class="compliment-text" id="compText">Press the button, Samraj. You deserve this. 🌈</div>
+    <button class="comp-btn" onclick="newCompliment()">Compliment me!</button>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FOOTER -->
+<footer class="footer">
+  Made with 💛 for <span>Samraj</span> — the world's most joyful human being.<br>
+  No pixels were harmed in the making of this website. Several did laugh, though.
+</footer>
+
+<script>
+  // Confetti bg dots
+  const confetti = document.getElementById('confetti');
+  const colors = ['#FFD600','#FF6B2B','#FF4D8D','#00D4AA','#7C3AED','#fff'];
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    const size = Math.random() * 14 + 6;
+    d.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random() * 100}%;
+      bottom: -20px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration: ${Math.random() * 8 + 6}s;
+      animation-delay: ${Math.random() * 8}s;
+    `;
+    confetti.appendChild(d);
+  }
+
+  // Laugh-o-meter
+  let level = 0;
+  const reactions = [
+    ['10','😐 Just warming up...'],
+    ['25','🙂 A smile! A smile!'],
+    ['45','😄 Samraj is entering the chat.'],
+    ['60','😂 We have liftoff.'],
+    ['75','🤣 The giggle fits have begun.'],
+    ['90','💀 Someone is crying laughing.'],
+    ['100','🚨 MAXIMUM JOY ACHIEVED!! 🎉🎉🎉'],
+  ];
+
+  function chargeMeter() {
+    level = Math.min(100, level + Math.floor(Math.random() * 15 + 8));
+    document.getElementById('meterNum').textContent = level;
+    document.getElementById('meterBar').style.width = level + '%';
+    const r = reactions.reduce((acc, cur) => parseInt(cur[0]) <= level ? cur : acc, reactions[0]);
+    document.getElementById('laughReaction').textContent = r[1];
+    if (level >= 100) {
+      document.getElementById('meterNum').style.color = '#FF4D8D';
+      spawnFloaters(['🎉','🎊','🤣','💛','🏆'], 10);
+      setTimeout(() => { level = 0; document.getElementById('meterNum').style.color = '#FFD600'; }, 3000);
+    }
+  }
+
+  // Roast corner
+  const roasts = [
+    'Samraj tried to be mysterious once. He lasted <span class="highlight">4 seconds</span> before bursting into laughter. 4 seconds.',
+    'Scientists say smiling uses fewer muscles than frowning. Samraj\'s face clearly never got that memo — <span class="highlight">maximum effort, always.</span>',
+    'Samraj\'s WiFi password is literally <span class="highlight">"hahaha123"</span>. No one is surprised.',
+    'He once told a joke so bad it was <span class="highlight">good again.</span> Then it looped back to bad. Then good. No one knows where it ended.',
+    'Samraj wakes up at 7am every day — not because he has to, but because <span class="highlight">the world needs him.</span> Humble king.',
+    'His superpower? Walking into a room and making everyone feel like the party just started. Weakness? <span class="highlight">Resisting dad jokes. Zero resistance.</span>',
+    'Samraj once walked into a library and apologized for laughing too loud. <span class="highlight">The librarian started laughing.</span> Chaos ensued.',
+  ];
+  let roastIdx = -1;
+  function newRoast() {
+    roastIdx = (roastIdx + 1) % roasts.length;
+    const el = document.getElementById('roastText');
+    el.style.opacity = 0;
+    setTimeout(() => { el.innerHTML = roasts[roastIdx]; el.style.opacity = 1; }, 250);
+    spawnFloaters(['🔥','😬','💀'], 4);
+  }
+
+  // Compliment machine
+  const compliments = [
+    'Samraj, you are basically a <span style="color:#FFD600">human sunbeam</span>. Everyone brighter for having you around.',
+    'If laughter is the best medicine, Samraj is a <span style="color:#FFD600">fully-licensed doctor.</span>',
+    'The world has 8 billion people. Only ONE of them is Samraj. <span style="color:#FFD600">Lucky us.</span>',
+    'Samraj walks into a room and the whole vibe goes up by <span style="color:#FFD600">at least 300%.</span> Studies confirm this.',
+    'Some people light up a room. Samraj <span style="color:#FFD600">sets it on fire</span> (in a fun way, obviously).',
+    'Samraj laughs with his whole body. That\'s not just funny — that\'s <span style="color:#FFD600">an art form.</span>',
+    'You are proof that joy is a personality. <span style="color:#FFD600">Keep being ridiculous.</span> It\'s genuinely special.',
+  ];
+  let compIdx = -1;
+  function newCompliment() {
+    compIdx = (compIdx + 1) % compliments.length;
+    const el = document.getElementById('compText');
+    el.style.opacity = 0;
+    setTimeout(() => { el.innerHTML = compliments[compIdx]; el.style.opacity = 1; }, 250);
+    spawnFloaters(['💛','🌟','✨','💐'], 5);
+  }
+
+  // Floating emojis on click
+  function spawnFloaters(emojis, count) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const f = document.createElement('div');
+        f.className = 'floater';
+        f.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        f.style.left = (20 + Math.random() * 60) + 'vw';
+        f.style.top  = (30 + Math.random() * 40) + 'vh';
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1600);
+      }, i * 120);
+    }
+  }
+
+  // Click anywhere to spawn a floater
+  document.addEventListener('click', e => {
+    const f = document.createElement('div');
+    f.className = 'floater';
+    const opts = ['😄','✨','💛','😂','🎉'];
+    f.textContent = opts[Math.floor(Math.random() * opts.length)];
+    f.style.left = e.clientX + 'px';
+    f.style.top  = e.clientY + 'px';
+    f.style.position = 'fixed';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1600);
+  });
+</script>
+</body>
+</html>
